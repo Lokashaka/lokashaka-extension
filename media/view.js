@@ -114,6 +114,13 @@
   }
 
   // ---------- drawing ----------
+  // skin Natal (baris xm-* di spritesheet Mika); pose tanpa versi Natal tetap pakai baju biasa
+  const NATAL = { idle: 'xm-idle', waving: 'xm-waving', 'running-right': 'xm-running-right', 'running-left': 'xm-running-left',
+    shy: 'xm-shy', sitting: 'xm-sitting', headpat: 'xm-headpat', jumping: 'xm-waving', success: 'xm-waving',
+    stretching: 'xm-waving', waiting: 'xm-idle', review: 'xm-idle', lonely: 'xm-idle', sulking: 'xm-idle' };
+  let christmas = false;
+  const wear = (name) => (christmas && S[NATAL[name]] && S[NATAL[name]].row < rows ? NATAL[name] : name);
+
   function drawBox() {
     const { x, w, h, top } = box;
     const left = x - w / 2;
@@ -147,13 +154,13 @@
     ctx.clearRect(0, 0, width, height);
     drawBox();
     const name = pet.shown;
-    const s = S[name];
+    const s = S[wear(name)];
     const anchorY = 'seat' in s ? box.top : height - 2;
     const y = anchorY - (s.seat ?? CHAR.feet) * spriteH;
     pet.top = y;
     let row = s.row;
     let col = pet.frame % s.frames;
-    const look = lookIndex(name, y);
+    const look = wear(name) === name ? lookIndex(name, y) : null;
     if (look !== null) {
       row = CHAR.look_rows[Math.floor(look / 8)];
       col = look % 8;
@@ -252,6 +259,7 @@
   let gateAction = null;
   function applyState(state) {
     lang = state.language === 'id' ? 'id' : 'en';
+    christmas = !!state.christmas;
     active = state.active;
     stage.hidden = !active;
     gate.hidden = active;

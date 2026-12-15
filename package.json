@@ -2,7 +2,7 @@
   "name": "lokashaka",
   "displayName": "Lokashaka",
   "description": "Your Lokashaka character keeps you company while you code: she panics at errors, cheers when a run succeeds, and loves headpats.",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "publisher": "lokashaka",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.txt",
@@ -81,6 +81,11 @@
           "type": "boolean",
           "default": true,
           "description": "Show your character in the Lokashaka panel."
+        },
+        "lokashaka.christmasOutfit": {
+          "type": "boolean",
+          "default": false,
+          "description": "🎄 Mika wears her Christmas outfit in the Lokashaka panel."
         },
         "lokashaka.language": {
           "type": "string",

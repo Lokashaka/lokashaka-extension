@@ -220,6 +220,7 @@ class LokashakaView {
       signedIn: signedIn(),
       owned: ownedPackaged().length > 0,
       language: cfg().get('language'),
+      christmas: cfg().get('christmasOutfit'),
     });
   }
 
